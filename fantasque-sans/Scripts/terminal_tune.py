@@ -3,7 +3,7 @@
 
 Enforces (idempotent): monospace flags, one advance width, consistent vertical
 metrics (hhea == typo, win covers them, USE_TYPO_METRICS), and an underline that
-is thin and clear of the glyph bottoms.
+is thin, clear of the glyph bottoms and identical in every style.
 """
 import sys
 
@@ -26,10 +26,11 @@ for path in sys.argv[1:]:
     os2.usWinDescent = max(os2.usWinDescent, -desc)
     os2.fsSelection |= 1 << 7  # USE_TYPO_METRICS
 
-    # Underline: at most 5% of the em thick (some sources ship 7-10%, which reads as a bar),
-    # and its top edge at least 6% below the baseline so it never touches letter bottoms.
-    thick = min(post.underlineThickness or round(0.034 * upm), round(0.05 * upm))
-    pos = min(post.underlinePosition, -(round(0.06 * upm) + thick // 2))
+    # Underline: one fixed geometry for every style of every family (fractions of the em), so it
+    # does not jump when a terminal or rofi mixes Regular and Bold. Sources disagree wildly
+    # (position -77 vs -192, thickness 96-213 in Fantasque alone).
+    thick = round(0.045 * upm)
+    pos = -(round(0.075 * upm) + thick // 2)
     pos = max(pos, desc + thick // 2 + 1)  # stay inside the descent
     post.underlinePosition, post.underlineThickness = pos, thick
 
