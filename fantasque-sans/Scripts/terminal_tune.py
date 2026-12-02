@@ -3,7 +3,7 @@
 
 Enforces (idempotent): monospace flags, one advance width, consistent vertical
 metrics (hhea == typo, win covers them, USE_TYPO_METRICS), and an underline that
-sits below the baseline inside the descent.
+is thin and clear of the glyph bottoms.
 """
 import sys
 
@@ -26,11 +26,11 @@ for path in sys.argv[1:]:
     os2.usWinDescent = max(os2.usWinDescent, -desc)
     os2.fsSelection |= 1 << 7  # USE_TYPO_METRICS
 
-    thick = post.underlineThickness or round(0.034 * upm)
-    pos = post.underlinePosition
-    if pos > -thick:  # at/above baseline: invisible or overlapping glyph bottoms
-        pos = -round(0.116 * upm)
-    pos = max(pos, -(-desc) + thick // 2 + 1)  # keep inside the descent
+    # Underline: at most 5% of the em thick (some sources ship 7-10%, which reads as a bar),
+    # and its top edge at least 6% below the baseline so it never touches letter bottoms.
+    thick = min(post.underlineThickness or round(0.034 * upm), round(0.05 * upm))
+    pos = min(post.underlinePosition, -(round(0.06 * upm) + thick // 2))
+    pos = max(pos, desc + thick // 2 + 1)  # stay inside the descent
     post.underlinePosition, post.underlineThickness = pos, thick
 
     f.save(path)
