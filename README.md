@@ -16,3 +16,7 @@ result to `~/.local/share/fonts/`; close Emacs first). Output goes to `export/ne
 
 Each font keeps its own license (SIL OFL 1.1); see the `LICENSE*` files in each dir.
 Donor glyphs come from DejaVu Sans Mono and Cascadia Code; icons from Nerd Fonts.
+
+The built fonts (Nerd Font mono, original family names) are committed in `<dir>/dist/` for
+monofoki, fantasque-sans, code-new-roman and d2coding. Maple Mono is not (76 MB for the CN
+build): run its `./build.sh`.
