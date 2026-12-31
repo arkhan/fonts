@@ -13,8 +13,12 @@ uv sync -q --locked --no-dev --python 3.13
 for args in "--liga" "--normal --liga" "--no-liga" "--normal --no-liga"; do
     uv run --no-sync python build.py $args --width slim --nf-mono --no-hinted --format ttf --archive
 done
+# CN, default ligature profile only.  Too big for git (over 100 MB): the zip is
+# a release asset of arkhan/fonts, tag maple-mono-8.0.
+uv run --no-sync python build.py --liga --width slim --nf-mono --cn --no-hinted --format ttf --archive
 RUN
 cd "$work"
 guix shell -C -F -N uv fontforge coreutils bash findutils grep sed git nss-certs gcc-toolchain zlib -- bash run.sh
 mkdir -p "$dist"
-find "$work" -name '*SL-NFMono*.zip' -exec cp -t "$dist" {} +
+find "$work" -name '*SL-NFMono-unhinted.zip' -exec cp -t "$dist" {} +
+find "$work" -name '*SL-NFMono-CN-unhinted.zip' -exec cp -t "$dist/.." {} +
