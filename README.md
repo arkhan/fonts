@@ -22,4 +22,5 @@ monofoki, fantasque-sans, code-new-roman and d2coding. Maple Mono is not (76 MB 
 build): run its `./build.sh`.
 
 `maple-mono/dist/` holds something else: upstream Maple Mono 8.0, unpatched, slim width
-with Nerd Font mono icons (`Maple Mono SL NFM`), built by `maple-mono/build_nfmono.sh`.
+with Nerd Font mono icons (`Maple Mono SL NFM`), built by `maple-mono/build_nfmono.sh`. `dist/SL-NFM-CN/` adds CJK (`Maple Mono SL NFM CN`,
+default ligature profile only).
