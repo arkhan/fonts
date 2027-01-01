@@ -5,7 +5,7 @@ set -euo pipefail
 dist=$(cd "$(dirname "$0")" && pwd)/dist
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-git clone -q --depth 1 -b v8.0 https://github.com/subframe7536/maple-font "$work"
+git clone -q --depth 1 -b v8.1 https://github.com/subframe7536/maple-font "$work"
 cat > "$work/run.sh" <<'RUN'
 set -euo pipefail
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt UV_PYTHON_PREFERENCE=only-managed
